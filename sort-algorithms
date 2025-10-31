@@ -1,0 +1,180 @@
+#include <iostream>
+#include <chrono>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+using namespace std::chrono;
+
+// KABARCIK SIRALAMA ALGORITMASI(bubble sort)
+void bubbleSort(int k[],int n){
+    for(int i = 0; i < n; i++){
+      for(int j = 0; j < n-1; j++){
+         if(k[j] > k[j+1]){
+            int temp = k[j];
+            k[j] = k[j+1];
+            k[j+1] = temp;
+         }
+        }
+    }
+}
+
+// SECMELI SIRALAMA ALGORITMASI(selection sort)
+void selectionSort(int k[],int n){
+    for(int i=0 ; i<n-1 ; i++){
+       int min=i;
+       for(int j=i+1 ; j<n ;j++){
+        if(k[j]<k[min]){
+            min=j;
+        }
+       }
+       if(min!=i){
+        int temp=k[i];
+        k[i]=k[min];
+        k[min]=temp;
+       }
+    }
+}
+
+//Yerleştirmeli sıralama (insertion sort)
+void insertionSort(int k[],int n){
+    for(int i = 1; i < n; i++){
+        int key = k[i];
+        int j = i-1;
+        while(j >= 0 && k[j] > key){
+            k[j+1] = k[j];
+            j--;
+        }
+        k[j+1] = key;
+    }
+}
+
+
+//Kabuk Sıralama(Shell Sort)
+void shellSort(int k[],int n){
+    for(int a=n/2 ; a>0 ;a/=2 ){
+      for(int i=a;i<n;i++){
+        int temp=k[i];
+        int j;
+        for(j=i;(j>=a)&&(k[j-a]>temp); j=j-a){
+           k[j]=k[j-a];
+        }
+        k[j]=temp;
+       }
+    }
+}
+
+// Hızlı Sıralama (Quick Sort)
+int partition(int arr[], int low, int high) {
+    int pivot = arr[high];
+    int i = low - 1;
+    for (int j = low; j <= high - 1; ++j) {
+        if (arr[j] < pivot) {
+            ++i;
+            int tmp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = tmp;
+        }
+    }
+    int tmp = arr[i+1];
+    arr[i+1] = arr[high];
+    arr[high] = tmp;
+    return i + 1;
+}
+
+void quickSort(int arr[], int low, int high) {
+    if (low < high) {
+        int pi = partition(arr, low, high);
+        quickSort(arr, low, pi - 1);
+        quickSort(arr, pi + 1, high);
+    }
+}
+
+
+
+
+int main(){
+    srand(time(0)); // Rastgele sayı üreteci başlat
+    const int n = 10000; // Daha büyük veri seti
+    
+    // Bubble Sort için dizi
+    int dizi1[n];
+    for(int i = 0; i < n; i++) {
+        dizi1[i] = rand() % 10000;
+    }
+
+    cout <<endl;
+    cout << "Bubble Sort:" << endl;
+    cout << "index size: " << n << endl;
+    auto start = high_resolution_clock::now();
+    bubbleSort(dizi1,n);
+    auto stop = high_resolution_clock::now(); 
+    auto duration = duration_cast<milliseconds>(stop - start);
+    cout << "Elapsed Time: " << duration.count() << " ms" << endl;
+
+    
+    
+    // Selection Sort için dizi
+    int dizi2[n];
+    for(int i = 0; i < n; i++) {
+        dizi2[i] = rand() % 10000;
+    }
+
+    cout <<endl;
+    cout << "Selection Sort:" << endl;
+    cout << "index size: " << n << endl;
+    start = high_resolution_clock::now();
+    selectionSort(dizi2,n);
+    stop = high_resolution_clock::now(); 
+    duration = duration_cast<milliseconds>(stop - start);
+    cout << "Elapsed Time: " << duration.count() << " ms" << endl;
+
+
+    
+    // Insertion Sort için dizi
+    int dizi3[n];
+    for(int i = 0; i < n; i++) {
+        dizi3[i] = rand() % 10000;
+    }
+
+    cout <<endl;
+    cout << "insertion Sort:" << endl;
+    cout << "index size: " << n << endl;
+    start = high_resolution_clock::now();
+    insertionSort(dizi3,n);
+    stop = high_resolution_clock::now(); 
+    duration = duration_cast<milliseconds>(stop - start);
+    cout << "Elapsed Time: " << duration.count() << " ms" << endl;
+
+    // Shell Sort için dizi
+    int dizi4[n];
+    for(int i = 0; i < n; i++) {
+        dizi4[i] = rand() % 10000;
+    }
+
+    cout <<endl;
+    cout << "Shell Sort:" << endl;
+    cout << "index size: " << n << endl;
+    start = high_resolution_clock::now();
+    shellSort(dizi4,n);
+    stop = high_resolution_clock::now(); 
+    duration = duration_cast<milliseconds>(stop - start);
+    cout << "Elapsed Time: " << duration.count() << " ms" << endl;
+
+    // Quick Sort için dizi
+    int dizi5[n];
+    for(int i = 0; i < n; i++) {
+        dizi5[i] = rand() % 10000;
+    }
+
+    cout <<endl;
+    cout << "Quick Sort:" << endl;
+    cout << "index size: " << n << endl;
+    start = high_resolution_clock::now();
+    quickSort(dizi5, 0, n-1);
+    stop = high_resolution_clock::now(); 
+    duration = duration_cast<milliseconds>(stop - start);
+    cout << "Elapsed Time: " << duration.count() << " ms" << endl;
+
+
+    return 0;
+}
